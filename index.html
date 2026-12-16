@@ -169,7 +169,7 @@ body,nav{transition:background .4s,color .4s}
 [data-theme=light] .links a:not(.btn):hover,[data-theme=light] .tab[aria-selected=true],[data-theme=light] .st[aria-selected=true]{color:var(--ink)}
 [data-theme=light] .st[aria-selected=true] span{color:#fff}
 [data-theme=light] nav.s{background:rgba(245,246,255,.8)}
-[data-theme=light] .btn{background:rgba(255,255,255,.7)}[data-theme=light] .btn.p{color:#fff}
+[data-theme=light] .btn{background:rgba(255,255,255,.7)}[data-theme=light] .btn.p{background:linear-gradient(100deg,var(--v),var(--b));color:#fff;border-color:transparent}
 [data-theme=light] .mock,[data-theme=light] dialog{background:#fff}
 [data-theme=light] .nd{fill:var(--v)}[data-theme=light] .hero .glow{opacity:.5}[data-theme=light] .cur{mix-blend-mode:normal}
 @media(max-width:900px){[data-theme=light] .links{background:rgba(245,246,255,.98)}[data-theme=light] .links a:not(.btn){color:var(--ink)}}
@@ -346,10 +346,13 @@ const th=$('#tg'),rt=document.documentElement;
 function setT(t){rt.dataset.theme=t;th.textContent=t=='light'?'☾':'☀';th.setAttribute('aria-label',t=='light'?'Switch to dark theme':'Switch to light theme');try{localStorage.setItem('snb-theme',t)}catch(e){}}
 th.onclick=()=>setT(rt.dataset.theme=='light'?'dark':'light');setT(rt.dataset.theme||'dark');
 /* lead form */
-$('#lead').onsubmit=e=>{e.preventDefault();const f=e.target.elements,n=f.n.value.trim(),p=f.p.value.trim(),d=f.d.value.trim(),s=$('#fs');
+$('#lead').onsubmit=async e=>{e.preventDefault();const fm=e.target,f=fm.elements,n=f.n.value.trim(),p=f.p.value.trim(),d=f.d.value.trim(),s=$('#fs'),bt=fm.querySelector('button');
 if(!n||!/^[+\d][\d\s-]{6,}$/.test(p)||d.length<10){s.textContent='Please enter your name, a valid phone number and a short project description.';return}
-const a=document.createElement('a');a.href='mailto:mysoftnextbd@gmail.com?subject='+encodeURIComponent('New project enquiry from '+n)+'&body='+encodeURIComponent('Name: '+n+'\nPhone: '+p+'\n\nProject details:\n'+d);a.target='_top';document.body.appendChild(a);a.click();a.remove();
-s.textContent='Thanks, '+n+'. Your email app should open with the message ready to send. If it doesn’t, email mysoftnextbd@gmail.com or call 01852160679.'};
+bt.disabled=true;s.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/mysoftnextbd@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,phone:p,message:d,_subject:'New project enquiry from '+n,_template:'table',_captcha:'false'})});
+const j=await r.json();if(!r.ok||j.success===false||j.success==='false')throw 0;fm.reset();s.textContent='Thank you, '+n+'! We’ve received your details and will contact you soon.'}
+catch(x){s.innerHTML='Sorry, we couldn’t send it right now. Please call <a href="tel:+8801852160679">01852160679</a> or email mysoftnextbd@gmail.com.'}
+bt.disabled=false};
 
 /* testimonials */
 const Q=['Placeholder testimonial: genuine client feedback will appear here once it has been collected and approved.','Placeholder testimonial: a short quote about working with SoftNextBD will be shown in this space.','Placeholder testimonial: this slot is reserved for a real client’s words and name.'];
