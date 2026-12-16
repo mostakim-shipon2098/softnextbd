@@ -1,3 +1,17 @@
+# Softnext BD Business System
+
+## DEMO MODE (current): no server, no database
+The site runs fully in the browser. Data is saved in this browser's localStorage (receipts in IndexedDB). Each browser/device has its own separate data.
+- Not secure: the login is a demo role picker and anyone with the browser can read the data. Do not enter sensitive real data on a public URL yet.
+- Download a backup often (Finance page, bottom). Clearing browser data deletes everything.
+- Deploy on Vercel: import the repo, no environment variables needed (`vercel.json` is already set up). Test logic: `npm run test:local --prefix client`.
+
+### Adding the real server later
+1. Replace `vercel.json` with `vercel.server.json` (rename it) and move `server/vercel-entry.js` to `api/index.js` (for Vercel), or run on your BDIX server as described below.
+2. Set `VITE_MODE=server` at build time so the UI calls `/api` instead of the browser storage.
+3. Add the MongoDB variables listed under "Deploy on Vercel" below. Existing demo data can be re-entered or imported by a small script (ask for it).
+
+---
 # Softnext BD Business System: MERN (Phase 1)
 MongoDB + Express + React (Vite) + Node. Phase 1: login, 3 roles, CEO dashboard, finance (income, expenses, accounts, transfers, receipts, monthly P&L, activity log).
 Roles are enforced in the API (`server/index.js`, `server/auth.js`), not just hidden in the UI. Money is stored as integer paisa.
