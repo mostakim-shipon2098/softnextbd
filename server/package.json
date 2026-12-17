@@ -1,0 +1,26 @@
+{
+ "name": "softnext-server",
+ "private": true,
+ "version": "1.0.0",
+ "main": "index.js",
+ "scripts": {
+  "start": "cross-env NODE_ENV=production node index.js",
+  "dev": "node --watch index.js",
+  "resetpw": "node resetpw.js",
+  "test": "node test.js"
+ },
+ "engines": {
+  "node": ">=20.12"
+ },
+ "dependencies": {
+  "bcryptjs": "^3.0.3",
+  "cookie-parser": "^1.4.7",
+  "cross-env": "^10.1.0",
+  "express": "^4.22.3",
+  "express-rate-limit": "^8.7.6",
+  "helmet": "^9.0.0",
+  "jsonwebtoken": "^9.0.3",
+  "mongoose": "^9.13.6",
+  "multer": "^2.5.0"
+ }
+}
