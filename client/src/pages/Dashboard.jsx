@@ -13,8 +13,8 @@ export default function Dashboard() {
     {d.accounts.map(a => <div className="c" key={a.id}><div className="k">{a.name} balance</div><div className="v">{tk(a.balance)}</div></div>)}</div>
   <div className="c"><h3>Income vs expense, last 6 months</h3><svg viewBox="0 0 600 190" width="100%" role="img" aria-label="Income versus expense chart">
     {d.chart.map((c, n) => { const x = n * 100, hi = Math.round(150 * c.i / mx), he = Math.round(150 * c.e / mx); return <g key={c.m}>
-      <rect x={x + 18} y={165 - hi} width="28" height={hi} fill="#0b8a5a" rx="3"><title>Income {tk(c.i)}</title></rect><rect x={x + 50} y={165 - he} width="28" height={he} fill="#d23b4e" rx="3"><title>Expense {tk(c.e)}</title></rect>
-      <text x={x + 48} y="184" fontSize="12" textAnchor="middle" fill="#7a8099">{MN[+c.m.slice(5) - 1]}</text></g>; })}</svg>
+      <rect x={x + 18} y={165 - hi} width="28" height={hi} className="fp" rx="3"><title>Income {tk(c.i)}</title></rect><rect x={x + 50} y={165 - he} width="28" height={he} className="fn" rx="3"><title>Expense {tk(c.e)}</title></rect>
+      <text x={x + 48} y="184" fontSize="12" textAnchor="middle" className="ft">{MN[+c.m.slice(5) - 1]}</text></g>; })}</svg>
     <div className="k"><span className="pos">■</span> Income &nbsp; <span className="neg">■</span> Expense</div></div>
   <div className="g" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))' }}>
     <div className="c"><h3>Where the money went</h3>{d.cats.length ? d.cats.map(c => <div key={c.name}><div className="row" style={{ justifyContent: 'space-between' }}><span>{c.name}</span><span>{tk(c.s)}</span></div><div className="bar"><i style={{ width: Math.round(100 * c.s / s.e) + '%' }} /></div><br /></div>) : <p className="k">No expenses yet.</p>}</div>
