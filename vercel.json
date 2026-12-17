@@ -2,12 +2,73 @@
  "buildCommand": "npm install --prefix client --include=dev && npm run build",
  "outputDirectory": "client/dist",
  "rewrites": [
-  { "source": "/login", "destination": "/portal.html" },
-  { "source": "/portal", "destination": "/portal.html" },
-  { "source": "/portal/:path*", "destination": "/portal.html" }
+  {
+   "source": "/services",
+   "destination": "/services.html"
+  },
+  {
+   "source": "/products",
+   "destination": "/products.html"
+  },
+  {
+   "source": "/clients",
+   "destination": "/clients.html"
+  },
+  {
+   "source": "/about",
+   "destination": "/about.html"
+  },
+  {
+   "source": "/contact",
+   "destination": "/contact.html"
+  },
+  {
+   "source": "/login",
+   "destination": "/portal.html"
+  },
+  {
+   "source": "/portal",
+   "destination": "/portal.html"
+  },
+  {
+   "source": "/portal/:path*",
+   "destination": "/portal.html"
+  }
  ],
  "headers": [
-  { "source": "/login", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }, { "key": "X-Frame-Options", "value": "DENY" }] },
-  { "source": "/portal/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }, { "key": "X-Frame-Options", "value": "DENY" }] }
+  {
+   "source": "/login",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    }
+   ]
+  },
+  {
+   "source": "/portal/:path*",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    }
+   ]
+  }
  ]
 }
