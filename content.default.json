@@ -1,0 +1,13 @@
+{
+ "banners": [
+  { "id": "products", "title": "Ready-to-deploy products, from ৳30,000", "subtitle": "E-commerce, LMS, ERP and GPS tracking, built for Bangladeshi businesses.", "cta": "See products", "link": "/products", "image": "", "active": true },
+  { "id": "software", "title": "Custom software built around your business", "subtitle": "From idea to launch with a team that works like your partner.", "cta": "Our services", "link": "/services", "image": "", "active": true },
+  { "id": "trackus", "title": "Track your fleet in real time with Trackus", "subtitle": "Live location, route history and trip reports on web and mobile.", "cta": "Get a quote", "link": "/contact?product=Trackus%20GPS%20Tracking", "image": "", "active": true }
+ ],
+ "products": [
+  { "id": "ecommerce", "name": "E-commerce Platform", "price": "৳30,000", "short": "An online shop for Bangladeshi sellers: manage products, stock and orders in one place. bKash, Nagad, card payments and courier integration available on request.", "features": ["Product management", "Inventory & order management", "Customer management", "Sales analytics"], "color": "#38e1ff", "image": "", "shot": 0, "mock": "ecom", "active": true },
+  { "id": "lms", "name": "Learning Management System", "price": "৳45,000", "short": "For coaching centres, schools and online course sellers: run classes, exams and student progress from one dashboard. Bangla and English support on request.", "features": ["Course management", "Student dashboards", "Online examinations", "Learning progress tracking"], "color": "#a78bff", "image": "", "shot": 1, "mock": "lms", "active": true },
+  { "id": "erp", "name": "Business ERP", "price": "৳60,000", "short": "For shops, factories and growing SMEs: inventory, production, sales and reports in one connected system built around how your business works.", "features": ["Resource management", "Performance tracking", "Connected business modules", "Productivity reporting"], "color": "#4d8dff", "image": "", "shot": 2, "mock": "erp", "active": true },
+  { "id": "trackus", "name": "Trackus GPS Tracking", "price": "৳50,000", "short": "Live tracking for trucks, buses, rider fleets and company vehicles, with a mobile app, route history and trip reports.", "features": ["Real-time vehicle tracking", "Route history & trip monitoring", "Distance reports", "Fleet management"], "color": "#3ee8a0", "image": "", "shot": 3, "mock": "gps", "active": true }
+ ]
+}

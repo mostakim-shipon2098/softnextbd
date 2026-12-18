@@ -10,6 +10,7 @@ async function remote(path, { method = 'GET', body, form } = {}) {
   if (!r.ok) throw Object.assign(new Error(d.error || 'Request failed'), { status: r.status }); return d;
 }
 export async function api(path, o) {
+  if (path.startsWith('/content') || path === '/upload') return remote(path, o); // website content is always on the server
   if (AUTH_REMOTE && path.startsWith('/auth/')) { const r = await remote(path, o); if (path === '/auth/logout') localStorage.removeItem('softnext.user'); else localStorage.setItem('softnext.user', JSON.stringify(r)); return r; }
   return REMOTE ? remote(path, o) : local(path, o);
 }

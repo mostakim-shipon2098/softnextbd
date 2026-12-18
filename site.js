@@ -1,5 +1,8 @@
 
 const $=(s,r=document)=>r.querySelector(s),H=(el,h)=>el.innerHTML=h;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _c;const loadContent=()=>_c||=(async()=>{const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;const j=await r.json();if(Array.isArray(j.banners)&&Array.isArray(j.products))return j;throw 0}finally{clearTimeout(t)}};
+try{return await get('/api/content')}catch{}try{return await get('/content.default.json')}catch{}return{banners:[],products:[]}})();
 if($("#layers")){
 /* hero 3D layers */
 (()=>{const g=$('#layers');let h='';const L=[[330,'#7c5cff'],[250,'#4d8dff'],[170,'#38e1ff']];
@@ -25,34 +28,44 @@ H($('#sv'),S.map((s,i)=>`<a class="sr rv" href="/contact"><svg viewBox="0 0 24 2
 
 
 }
-if($("#tabs")){
-/* products */
+if($("#tabs")){(async()=>{
+const C=await loadContent();
 const bars=a=>`<div class="bars">${a.map((v,i)=>`<i style="height:${v}%;animation-delay:${i*.06}s"></i>`).join('')}</div>`;
-const P=[
-{n:'E-commerce Platform',price:'৳30,000',bd:'An online shop for Bangladeshi sellers: manage products, stock and orders in one place. bKash, Nagad, card payments and courier integration available on request.',c:'#38e1ff',d:'A complete online selling solution, from catalogue to checkout to analytics.',f:['Product management','Inventory & order management','Customer management','Sales analytics'],
-m:()=>`<div class="kp"><div>Orders<b>—</b></div><div>Stock<b>—</b></div><div>Customers<b>—</b></div></div>${bars([30,45,38,60,52,75,66,90,80,98])}<div class="rw">Order #0001 <s>Packed</s></div><div class="rw">Order #0002 <s>Shipped</s></div>`},
-{n:'Learning Management System',price:'৳45,000',bd:'For coaching centres, schools and online course sellers: run classes, exams and student progress from one dashboard. Bangla and English support on request.',c:'#a78bff',d:'A digital education platform for institutions, trainers and students.',f:['Course management','Student dashboards','Online examinations','Learning progress tracking'],
-m:()=>`<div class="kp"><div>Courses<b>—</b></div><div>Learners<b>—</b></div><div>Exams<b>—</b></div></div>${['Course module A|72','Course module B|45','Course module C|88'].map(x=>{const[a,b]=x.split('|');return`<div class="rw">${a}<s>${b}%</s></div><div class="pr"><i style="width:${b}%"></i></div>`}).join('')}`},
-{n:'Business ERP',price:'৳60,000',bd:'For shops, factories and growing SMEs: inventory, production, sales and reports in one connected system built around how your business works.',c:'#4d8dff',d:'An integrated system that simplifies operations and improves productivity.',f:['Resource management','Performance tracking','Connected business modules','Productivity reporting'],
-m:()=>`<div class="mod"><div>Sales</div><div>Finance</div><div>HR</div><div>Stock</div><div>Projects</div><div>Reports</div></div>${bars([50,40,62,58,70,64,82])}`},
-{n:'Trackus GPS Tracking',price:'৳50,000',bd:'Live tracking for trucks, buses, rider fleets and company vehicles, with a mobile app, route history and trip reports.',c:'#3ee8a0',d:'GPS tracking with a dedicated mobile app and server infrastructure.',f:['Real-time vehicle tracking','Route history & trip monitoring','Distance reports','Fleet management'],
-m:()=>`<div class="map"><svg viewBox="0 0 400 290"><path d="M30 250C90 200 100 120 170 130S260 60 370 40" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="6 6"/><circle class="ring" cx="260" cy="82" r="6"/><circle class="pulse" cx="260" cy="82" r="6"/></svg></div><div class="kp"><div>Live<b>●</b></div><div>Trips<b>—</b></div><div>Distance<b>—</b></div></div>`}];
-H($('#pricing'),P.map(p=>`<div class="pc rv"><div><h3>${p.n}</h3><p>${p.bd}</p></div><div class="pp"><small>Starting from</small><b>${p.price}</b></div><a class="btn mag" href="/contact?product=${encodeURIComponent(p.n)}">Get a quote</a></div>`).join(''));
-let pi=0;const tb=$('#tabs'),pn=$('#pn');
-function showP(i){pi=i;const p=P[i];tb.style.setProperty('--ac',p.c);[...tb.children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));
-H(pn,`<div class="pn" style="--ac:${p.c}" role="tabpanel"><div><h3>${p.n}</h3><p>${p.bd}</p><p class="pline">Starting from<b>${p.price}</b></p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn p mag" href="/contact?product=${encodeURIComponent(p.n)}" style="background:${p.c};color:#070a1a;box-shadow:none">Get a quote</a></div><div class="pv"><div class="ph"><img src="${IMG[i]}" alt="${p.n} screenshot"></div><div class="mock" id="mk"><div class="mh"><i></i><i></i><i></i></div><div class="mbody">${p.m()}</div></div></div></div>`);
-const m=$('#mk');m.onpointermove=e=>{const r=m.getBoundingClientRect();m.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`};m.onpointerleave=()=>m.style.transform='';mag()}
-H(tb,P.map((p,i)=>`<button class="tab" role="tab" data-i="${i}">${p.n.replace('Learning Management System','LMS').replace(' Platform','').replace(' GPS Tracking',' GPS')}</button>`).join(''));
+const MOCKS={ecom:()=>`<div class="kp"><div>Orders<b>—</b></div><div>Stock<b>—</b></div><div>Customers<b>—</b></div></div>${bars([30,45,38,60,52,75,66,90,80,98])}<div class="rw">Order #0001 <s>Packed</s></div><div class="rw">Order #0002 <s>Shipped</s></div>`,
+lms:()=>`<div class="kp"><div>Courses<b>—</b></div><div>Learners<b>—</b></div><div>Exams<b>—</b></div></div>${['Course module A|72','Course module B|45','Course module C|88'].map(x=>{const[a,b]=x.split('|');return`<div class="rw">${a}<s>${b}%</s></div><div class="pr"><i style="width:${b}%"></i></div>`}).join('')}`,
+erp:()=>`<div class="mod"><div>Sales</div><div>Finance</div><div>HR</div><div>Stock</div><div>Projects</div><div>Reports</div></div>${bars([50,40,62,58,70,64,82])}`,
+gps:()=>`<div class="map"><svg viewBox="0 0 400 290"><path d="M30 250C90 200 100 120 170 130S260 60 370 40" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="6 6"/><circle class="ring" cx="260" cy="82" r="6"/><circle class="pulse" cx="260" cy="82" r="6"/></svg></div><div class="kp"><div>Live<b>●</b></div><div>Trips<b>—</b></div><div>Distance<b>—</b></div></div>`};
+const P=C.products.map(p=>({n:p.name,price:p.price,bd:p.short,f:p.features||[],c:p.color||'#7c5cff',img:p.image||(p.shot!=null&&typeof IMG!=='undefined'?IMG[p.shot]:''),m:MOCKS[p.mock]}));
+if(!P.length){H($('#pn'),'<p class="mut">Our products are being updated. Please check back soon.</p>');$('#gallery').hidden=true;return}
+H($('#pricing'),P.map(p=>`<div class="pc rv"><div><h3>${esc(p.n)}</h3><p>${esc(p.bd)}</p></div><div class="pp"><small>Starting from</small><b>${esc(p.price)}</b></div><a class="btn mag" href="/contact?product=${encodeURIComponent(p.n)}">Get a quote</a></div>`).join(''));
+const tb=$('#tabs'),pn=$('#pn');
+function showP(i){const p=P[i];tb.style.setProperty('--ac',p.c);[...tb.children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+H(pn,`<div class="pn" style="--ac:${esc(p.c)}" role="tabpanel"><div><h3>${esc(p.n)}</h3><p>${esc(p.bd)}</p><p class="pline">Starting from<b>${esc(p.price)}</b></p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn p mag" href="/contact?product=${encodeURIComponent(p.n)}" style="background:${esc(p.c)};color:#070a1a;box-shadow:none">Get a quote</a></div><div class="pv">${p.img?`<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.n)} screenshot"></div>`:''}${p.m?`<div class="mock" id="mk"><div class="mh"><i></i><i></i><i></i></div><div class="mbody">${p.m()}</div></div>`:''}${!p.img&&!p.m?`<div class="mock"><div class="mbody" style="place-content:center;min-height:260px"><h3>${esc(p.n)}</h3></div></div>`:''}</div></div>`);
+const m=$('#mk');if(m){m.onpointermove=e=>{const r=m.getBoundingClientRect();m.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`};m.onpointerleave=()=>m.style.transform=''}mag()}
+H(tb,P.map((p,i)=>`<button class="tab" role="tab" data-i="${i}">${esc(p.n.replace('Learning Management System','LMS').replace(' Platform','').replace(' GPS Tracking',' GPS'))}</button>`).join(''));
 tb.onclick=e=>{const b=e.target.closest('.tab');b&&showP(+b.dataset.i)};
-
-/* gallery */
-const gt=[[0,'Customer mobile app'],[1,'Student app home'],[2,'Inventory management menu'],[3,'Live fleet map']];
-const fr=g=>`<div class="ph" style="--ac:${P[g[0]].c}"><img src="${IMG[g[0]]}" alt="${P[g[0]].n}: ${g[1]}" loading="lazy"></div>`;
-H($('#gl'),gt.map((g,i)=>`<button class="gt rv" data-i="${i}" aria-label="Enlarge ${g[1]}">${fr(g)}<span>${P[g[0]].n} · ${g[1]}</span></button>`).join(''));
-const lb=$('#lb');$('#gl').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const g=gt[+b.dataset.i];H($('#lbc'),`<div class="lbi">${fr(g)}</div><p>${P[g[0]].n} · ${g[1]}</p>`);lb.showModal()};
+const gt=P.filter(p=>p.img),fr=p=>`<div class="ph" style="--ac:${esc(p.c)}"><img src="${esc(p.img)}" alt="${esc(p.n)} screen" loading="lazy"></div>`;
+if(!gt.length)$('#gallery').hidden=true;
+H($('#gl'),gt.map((p,i)=>`<button class="gt rv" data-i="${i}" aria-label="Enlarge ${esc(p.n)}">${fr(p)}<span>${esc(p.n)}</span></button>`).join(''));
+const lb=$('#lb');$('#gl').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const p=gt[+b.dataset.i];H($('#lbc'),`<div class="lbi">${fr(p)}</div><p>${esc(p.n)}</p>`);lb.showModal()};
 $('#lbx').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
 showP(0);
-}
+})()}
+if($('#hst')){(async()=>{
+const L=(await loadContent()).banners,T=$('#hst'),D=$('#hsd'),hs=$('#hs');
+if(!L.length){hs.hidden=true;return}
+const G=['linear-gradient(120deg,#2a1a6e,#0c1128 60%,#0a3a55)','linear-gradient(120deg,#0c2a5e,#0c1128 60%,#2a1a6e)','linear-gradient(120deg,#0a3a3a,#0c1128 60%,#2a1a6e)'];
+H(T,L.map((b,i)=>`<div class="hs-s${i?'':' on'}" style="background:${b.image?`linear-gradient(90deg,rgba(7,10,26,.82),rgba(7,10,26,.25)),url('${esc(b.image)}') center/cover`:G[i%3]}" aria-hidden="${i?'true':'false'}"><div class="hs-c"><h2>${esc(b.title)}</h2>${b.subtitle?`<p>${esc(b.subtitle)}</p>`:''}${b.link&&b.cta?`<a class="btn p mag" href="${esc(b.link)}">${esc(b.cta)}</a>`:''}</div></div>`).join(''));
+H(D,L.map((_,i)=>`<button aria-label="Go to slide ${i+1}" data-i="${i}"></button>`).join(''));
+const S=[...T.children];let n=0,tm;
+const go=i=>{n=(i+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===n);s.setAttribute('aria-hidden',k!==n)});[...D.children].forEach((d,k)=>d.setAttribute('aria-current',k===n))};
+const auto=()=>{clearInterval(tm);if(S.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(()=>go(n+1),6000)};
+D.onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);auto()}};
+$('.hs-prev').onclick=()=>{go(n-1);auto()};$('.hs-next').onclick=()=>{go(n+1);auto()};
+hs.onmouseenter=()=>clearInterval(tm);hs.onmouseleave=auto;hs.onfocusin=()=>clearInterval(tm);hs.onfocusout=auto;
+let x0=null;hs.onpointerdown=e=>x0=e.clientX;hs.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50){go(n+(e.clientX<x0?1:-1));auto()}x0=null};
+if(S.length<2)hs.classList.add('single');go(0);auto();mag();
+})()}
 if($("#why")){
 /* why */
 const W=[['Business-focused solutions','We start from your goals and measure success by outcomes.'],['Scalable architecture','Foundations that handle growth without a rebuild.'],['Experienced development team','Engineers and designers who’ve shipped real systems.'],['Reliable technical support','Help that stays available after launch.'],['Transparent communication','Clear updates, honest timelines, no surprises.'],['Long-term partnership','We grow with you, release after release.']];
