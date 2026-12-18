@@ -9,7 +9,7 @@ export default function App() {
   useEffect(() => { api('/auth/me').then(setUser).catch(() => location.replace('/login')); }, []);
   if (!user) return null;
   const ceo = user.role === 'ceo', out = async () => { try { await api('/auth/logout', { method: 'POST' }); } finally { location.assign('/login'); } };
-  return <div className="app"><nav><a className="brand" href="/portal"><img src="/logo.webp" alt="" />Soft<b>Next</b>BD</a>{NAV.filter(n => n[2].split(' ').includes(user.role)).map(([n, u]) => <NavLink key={u} to={u} end={u === '/'}>{n}{u.startsWith('/soon') && <small>soon</small>}</NavLink>)}
+  return <div className="app"><nav><a className="brand" href="/portal"><img src="/logo.webp" alt="" /><span>Soft<b>Next</b>BD</span></a>{NAV.filter(n => n[2].split(' ').includes(user.role)).map(([n, u]) => <NavLink key={u} to={u} end={u === '/'}>{n}{u.startsWith('/soon') && <small>soon</small>}</NavLink>)}
     <div style={{ marginTop: 'auto' }}><a href="/">← Website</a><div className="k" style={{ padding: '8px 12px' }}>{user.name} · {user.role}</div><div className="row" style={{ flexWrap: "nowrap", alignItems: "center", padding: "0 4px" }}><button className="l" onClick={out}>Log out</button><Theme /></div></div></nav>
     <main>{!REMOTE && <p className="fl">Data is saved only in this browser for now (no database yet). Download a backup from Finance regularly.</p>}<Routes><Route path="/" element={ceo ? <Dashboard /> : <Navigate to="/soon/tasks" replace />} />
       {ceo && <Route path="/finance" element={<Finance />} />}{ceo && <Route path="/website" element={<Website />} />}{ceo && <Route path="/finance/new/:kind" element={<TxForm />} />}{ceo && <Route path="/finance/:id/edit" element={<TxForm />} />}

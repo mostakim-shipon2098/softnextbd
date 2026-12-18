@@ -37,7 +37,7 @@ erp:()=>`<div class="mod"><div>Sales</div><div>Finance</div><div>HR</div><div>St
 gps:()=>`<div class="map"><svg viewBox="0 0 400 290"><path d="M30 250C90 200 100 120 170 130S260 60 370 40" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="6 6"/><circle class="ring" cx="260" cy="82" r="6"/><circle class="pulse" cx="260" cy="82" r="6"/></svg></div><div class="kp"><div>Live<b>●</b></div><div>Trips<b>—</b></div><div>Distance<b>—</b></div></div>`};
 const P=C.products.map(p=>({n:p.name,price:p.price,bd:p.short,f:p.features||[],c:p.color||'#7c5cff',img:p.image||(p.shot!=null&&typeof IMG!=='undefined'?IMG[p.shot]:''),m:MOCKS[p.mock]}));
 if(!P.length){H($('#pn'),'<p class="mut">Our products are being updated. Please check back soon.</p>');$('#gallery').hidden=true;return}
-H($('#pricing'),P.map(p=>`<div class="pc rv"><div><h3>${esc(p.n)}</h3><p>${esc(p.bd)}</p></div><div class="pp"><small>Starting from</small><b>${esc(p.price)}</b></div><a class="btn mag" href="/contact?product=${encodeURIComponent(p.n)}">Get a quote</a></div>`).join(''));
+H($('#pricing'),P.map(p=>`<div class="pc rv"><div><h3>${esc(p.n)}</h3><p>${esc(p.bd)}</p></div><div class="pp"><small>Starting from</small><b>${esc(p.price)}</b></div><a class="btn mag" href="/contact?product=${encodeURIComponent(p.n)}">Get a quote</a></div>`).join(''));reveal();
 const tb=$('#tabs'),pn=$('#pn');
 function showP(i){const p=P[i];tb.style.setProperty('--ac',p.c);[...tb.children].forEach((b,k)=>b.setAttribute('aria-selected',k==i));
 H(pn,`<div class="pn" style="--ac:${esc(p.c)}" role="tabpanel"><div><h3>${esc(p.n)}</h3><p>${esc(p.bd)}</p><p class="pline">Starting from<b>${esc(p.price)}</b></p><ul>${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn p mag" href="/contact?product=${encodeURIComponent(p.n)}" style="background:${esc(p.c)};color:#070a1a;box-shadow:none">Get a quote</a></div><div class="pv">${p.img?`<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.n)} screenshot"></div>`:''}${p.m?`<div class="mock" id="mk"><div class="mh"><i></i><i></i><i></i></div><div class="mbody">${p.m()}</div></div>`:''}${!p.img&&!p.m?`<div class="mock"><div class="mbody" style="place-content:center;min-height:260px"><h3>${esc(p.n)}</h3></div></div>`:''}</div></div>`);
@@ -47,6 +47,7 @@ tb.onclick=e=>{const b=e.target.closest('.tab');b&&showP(+b.dataset.i)};
 const gt=P.filter(p=>p.img),fr=p=>`<div class="ph" style="--ac:${esc(p.c)}"><img src="${esc(p.img)}" alt="${esc(p.n)} screen" loading="lazy"></div>`;
 if(!gt.length)$('#gallery').hidden=true;
 H($('#gl'),gt.map((p,i)=>`<button class="gt rv" data-i="${i}" aria-label="Enlarge ${esc(p.n)}">${fr(p)}<span>${esc(p.n)}</span></button>`).join(''));
+reveal();
 const lb=$('#lb');$('#gl').onclick=e=>{const b=e.target.closest('.gt');if(!b)return;const p=gt[+b.dataset.i];H($('#lbc'),`<div class="lbi">${fr(p)}</div><p>${esc(p.n)}</p>`);lb.showModal()};
 $('#lbx').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
 showP(0);
@@ -115,7 +116,7 @@ const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrol
 const mb=$('#mb'),lk=$('#links');mb.onclick=()=>{const o=lk.classList.toggle('o');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
 lk.onclick=e=>{if(e.target.closest('a')){lk.classList.remove('o');mb.textContent='☰'}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));reveal();
 function mag(){document.querySelectorAll('.mag').forEach(b=>{if(b._m)return;b._m=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}mag();
 const cu=$('.cur');let cx=0,cy=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
 (function l(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
